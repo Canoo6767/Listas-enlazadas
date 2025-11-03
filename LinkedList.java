@@ -9,6 +9,7 @@ public class LinkedList<T> {
         this.isCircular = isCircular;
     }
 
+    // Inserta al final de la lista
     public void insert(T data) {
         Node<T> newNode = new Node<>(data);
         if (head == null) {
@@ -27,6 +28,7 @@ public class LinkedList<T> {
         if (isCircular) newNode.next = head;
     }
 
+    // Elimina el nodo que contiene el dato
     public boolean delete(T data) {
         if (head == null) return false;
 
@@ -55,6 +57,7 @@ public class LinkedList<T> {
         return false;
     }
 
+    // Busca si existe el dato
     public boolean search(T data) {
         Node<T> current = head;
         do {
@@ -65,7 +68,11 @@ public class LinkedList<T> {
         return false;
     }
 
+    // Muestra todos los nodos
     public void display() {
+        System.out.println("Tipo de lista: " + 
+            (isCircular ? "Circular" : isDoubly ? "Doblemente enlazada" : "Simplemente enlazada"));
+
         Node<T> current = head;
         do {
             if (current == null) break;
@@ -74,9 +81,13 @@ public class LinkedList<T> {
         } while (current != null && (!isCircular || current != head));
     }
 
-    // Métodos auxiliares para el menú
+    // Permite acceso al head (para pilas y colas)
     public Node<T> getHead() {
         return head;
+    }
+
+    public void setHead(Node<T> newHead) {
+        this.head = newHead;
     }
 
     public boolean isCircular() {

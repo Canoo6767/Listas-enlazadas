@@ -5,6 +5,9 @@ public class Main {
         System.out.println("Alumno: Diego Cano - Tecmilenio Santiago, NL");
 
         LinkedList<Contact> contactList = null;
+        Pila<String> pila = new Pila<>();
+        Cola<String> cola = new Cola<>();
+
         int option = -1;
 
         while (option != 0) {
@@ -16,6 +19,8 @@ public class Main {
             System.out.println("5. Buscar contacto");
             System.out.println("6. Eliminar contacto");
             System.out.println("7. Mostrar lista");
+            System.out.println("8. Probar pila");
+            System.out.println("9. Probar cola");
             System.out.println("0. Salir");
             System.out.print("Selecciona una opción: ");
 
@@ -104,6 +109,22 @@ public class Main {
                     }
                     System.out.println("📋 Lista de contactos:");
                     contactList.display();
+                    break;
+                case 8:
+                    System.out.println("🧪 Prueba de pila:");
+                    pila.push("Proceso A");
+                    pila.push("Proceso B");
+                    System.out.println("Tope de pila: " + pila.peek());
+                    System.out.println("Elemento removido: " + pila.pop());
+                    pila.mostrar();
+                    break;
+                case 9:
+                    System.out.println("🧪 Prueba de cola:");
+                    cola.enqueue("Proceso X");
+                    cola.enqueue("Proceso Y");
+                    System.out.println("Frente de cola: " + cola.peek());
+                    System.out.println("Elemento removido: " + cola.dequeue());
+                    cola.mostrar();
                     break;
                 case 0:
                     System.out.println("👋 Saliendo...");
